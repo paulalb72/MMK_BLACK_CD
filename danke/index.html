@@ -1,6 +1,47 @@
 <!doctype html>
 <html lang="de">
 <head>
+<!-- Google Analytics (G-1VW6J8CF9L): lädt erst nach Zustimmung im Cookie-Hinweis, siehe Datenschutz Abschnitt 13 -->
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){if(window.mmkGA)dataLayer.push(arguments);}
+(function(){
+  var ID="G-1VW6J8CF9L",K="mmk_einwilligung",GUELTIG=365*864e5,geladen=false;
+  function lesen(){try{var w=JSON.parse(localStorage.getItem(K)||"null");if(w&&(w.w==="ja"||w.w==="nein")&&Date.now()-w.d<GUELTIG)return w.w;}catch(e){}return "";}
+  function merken(v){try{localStorage.setItem(K,JSON.stringify({w:v,d:Date.now()}));}catch(e){}}
+  function an(){window["ga-disable-"+ID]=false;window.mmkGA=true;if(geladen)return;geladen=true;
+    gtag("js",new Date());gtag("config",ID);
+    var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+ID;document.head.appendChild(s);}
+  function aus(){window["ga-disable-"+ID]=true;window.mmkGA=false;
+    // Google-Analytics-Cookies (_ga, _ga_…) auf allen Domain-Ebenen löschen
+    document.cookie.split(";").forEach(function(c){var n=c.split("=")[0].trim(),h=location.hostname.split(".");if(!/^_ga(_|$)/.test(n))return;
+      document.cookie=n+"=;max-age=0;path=/";for(var i=0;i<h.length-1;i++)document.cookie=n+"=;max-age=0;path=/;domain=."+h.slice(i).join(".");});}
+  var CSS=".einw{position:fixed;z-index:90;left:calc(16px + env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:min(430px,calc(100% - 32px));box-sizing:border-box;padding:20px 22px;background:#fff;color:var(--body,#3F3F46);border:1px solid var(--line,#E4E4E7);border-radius:16px;box-shadow:0 24px 60px -20px rgba(15,23,42,.35);font-family:var(--font-body,system-ui,sans-serif);font-size:14px;line-height:1.55}"
+    +".einw b{display:block;margin-bottom:6px;font-family:var(--font-head,system-ui,sans-serif);font-size:16px;font-weight:600;line-height:1.3;color:var(--ink,#0A0A0A)}"
+    +".einw p{margin:0}.einw a{color:var(--ink,#0A0A0A);text-decoration:underline;text-underline-offset:2px}"
+    +".einw .einw__stand{margin-top:8px;font-size:13px;color:var(--muted,#62626B)}"
+    +".einw__knoepfe{display:flex;gap:10px;margin-top:16px}"
+    +".einw__knoepfe button{flex:1 1 0;min-height:44px;padding:10px 16px;border:2px solid var(--ink,#0A0A0A);border-radius:60px;background:var(--ink,#0A0A0A);color:#fff;font-family:var(--font-btn,system-ui,sans-serif);font-size:15px;font-weight:700;line-height:1.2;cursor:pointer}"
+    +".einw__knoepfe button:hover{background:var(--accent-dark,#2A2A2E);border-color:var(--accent-dark,#2A2A2E)}"
+    +".einw__knoepfe button:focus-visible{outline:2px solid var(--ink,#0A0A0A);outline-offset:3px}"
+    +"@media (max-width:520px){.einw{right:calc(16px + env(safe-area-inset-right,0px));width:auto;padding:18px}}@media print{.einw{display:none}}";
+  function zeigen(){
+    var alt=document.getElementById("einw");if(alt)alt.remove();
+    if(!document.getElementById("einwCss")){var st=document.createElement("style");st.id="einwCss";st.textContent=CSS;document.head.appendChild(st);}
+    var w=lesen(),d=document.createElement("section");d.id="einw";d.className="einw";d.setAttribute("aria-labelledby","einwTitel");
+    d.innerHTML='<b id="einwTitel">Darf Google Analytics mitzählen?</b>'
+      +'<p>Mit deiner Zustimmung messen wir mit Google Analytics, welche Seiten und Funktionen genutzt werden. Dafür setzt Google Cookies und verarbeitet Nutzungsdaten, auch in den USA. Lehnst du ab, bleibt es bei unserer eigenen Statistik ohne Cookies. Ändern kannst du deine Wahl jederzeit unter <span class="nw">„Cookie-Einstellungen“</span> ganz unten auf der Seite. <a href="/datenschutz/#google-analytics">Mehr dazu</a></p>'
+      +(w?'<p class="einw__stand">Aktuell: '+(w==="ja"?"zugestimmt":"abgelehnt")+'.</p>':'')
+      +'<div class="einw__knoepfe"><button type="button" data-wahl="nein">Ablehnen</button><button type="button" data-wahl="ja">Zustimmen</button></div>';
+    d.addEventListener("click",function(e){var b=e.target.closest("button[data-wahl]");if(!b)return;var v=b.getAttribute("data-wahl");merken(v);if(v==="ja")an();else aus();d.remove();});
+    document.body.appendChild(d);return d;}
+  // Links mit data-einwilligung (Fußbereich, Datenschutz) öffnen den Hinweis erneut
+  document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-einwilligung]");if(!a)return;e.preventDefault();zeigen().querySelector("button").focus();});
+  var w=lesen();
+  if(w==="ja")an();
+  else if(!w){if(document.body)zeigen();else document.addEventListener("DOMContentLoaded",zeigen);}
+})();
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Danke für deine Anfrage | MakeMyKI</title>
@@ -1072,7 +1113,7 @@ html.menu-offen .mobile-cta,html.menu-offen .kontakt{display:none}
       <div class="footer__partners"><span>In Kooperation mit</span><a href="https://makemypage.de" target="_blank" rel="noopener"><img src="/bild/?n=logo-makemypage" alt="MakeMyPage" height="26" loading="lazy"></a><a href="https://makemysale.de" target="_blank" rel="noopener"><img src="/bild/?n=logo-makemysale" alt="MakeMySale" height="26" loading="lazy"></a></div></div>
     <div><h4>Leistungen</h4><ul><li><a href="/leistungen/prozess-check/">SIPOC-Prozess-Check</a></li><li><a href="/leistungen/angebotskalkulation/">Angebotskalkulation</a></li><li><a href="/leistungen/ki-telefonie/"><span class="nw">KI-Telefonassistent</span></a></li><li><a href="/leistungen/wissensassistent/">Wissensassistent</a></li><li><a href="/leistungen/content-automation/">Content-Automation</a></li><li><a href="/leistungen/softwaretools/">Individuelle Softwaretools</a></li></ul></div>
     <div><h4>Unternehmen</h4><ul><li><a href="/ki-check/"><span class="nw">KI-Check</span></a></li><li><a href="/referenzen/">Referenzen</a></li><li><a href="/ueber-uns/">Über uns</a></li><li><a href="/kontakt/">Kontakt</a></li><li><a href="https://makemypage.de" target="_blank" rel="noopener">MakeMyPage</a></li><li><a href="https://makemysale.de" target="_blank" rel="noopener">MakeMySale</a></li></ul></div>
-    <div><h4>Rechtliches</h4><ul><li><a href="/impressum/">Impressum</a></li><li><a href="/datenschutz/">Datenschutz</a></li></ul></div>
+    <div><h4>Rechtliches</h4><ul><li><a href="/impressum/">Impressum</a></li><li><a href="/datenschutz/">Datenschutz</a></li><li><a href="/datenschutz/#google-analytics" data-einwilligung>Cookie-Einstellungen</a></li></ul></div>
   </div>
   <div class="footer__bottom"><span>Copyright © 2026 MakeMyKI | <span class="nw">KI-Beratung</span> &amp; Prozessautomatisierung</span><span class="claim">Pragmatisch<span>|</span>Robust<span>|</span>Messbar</span></div>
 </div></footer>
@@ -1182,8 +1223,8 @@ html.menu-offen .mobile-cta,html.menu-offen .kontakt{display:none}
   var U="/statistik/erfassen.php";
   function senden(d){try{d.p=location.pathname;var j=JSON.stringify(d);if(navigator.sendBeacon){navigator.sendBeacon(U,new Blob([j],{type:"text/plain"}));}else{fetch(U,{method:"POST",body:j,keepalive:true});}}catch(e){}}
   senden({t:"pv",r:document.referrer});
-  // Vorhandene gtag-Ereignisse (KI-Röntgen, Diktat) in die eigene Statistik umleiten
-  if(!window.gtag)window.gtag=function(a,n){if(a==="event"&&n)senden({t:"ev",e:String(n)});};
+  // gtag-Ereignisse (KI-Röntgen, Diktat) in die eigene Statistik schreiben; an Google Analytics gehen sie nur nach Zustimmung
+  var ga=window.gtag;window.gtag=function(a,n){if(a==="event"&&n)senden({t:"ev",e:String(n)});if(ga)ga.apply(this,arguments);};
   document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a)return;var h=a.getAttribute("href")||"";
     var n=/calendly\.com/.test(h)?"erstgespraech_klick":/^tel:/.test(h)?"anruf_klick":/^mailto:/.test(h)?"mail_klick":/wa\.me/.test(h)?"whatsapp_klick":"";if(n)senden({t:"ev",e:n});},true);
 })();

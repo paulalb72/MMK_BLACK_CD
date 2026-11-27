@@ -1,6 +1,47 @@
 <!doctype html>
 <html lang="de">
 <head>
+<!-- Google Analytics (G-1VW6J8CF9L): lädt erst nach Zustimmung im Cookie-Hinweis, siehe Datenschutz Abschnitt 13 -->
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){if(window.mmkGA)dataLayer.push(arguments);}
+(function(){
+  var ID="G-1VW6J8CF9L",K="mmk_einwilligung",GUELTIG=365*864e5,geladen=false;
+  function lesen(){try{var w=JSON.parse(localStorage.getItem(K)||"null");if(w&&(w.w==="ja"||w.w==="nein")&&Date.now()-w.d<GUELTIG)return w.w;}catch(e){}return "";}
+  function merken(v){try{localStorage.setItem(K,JSON.stringify({w:v,d:Date.now()}));}catch(e){}}
+  function an(){window["ga-disable-"+ID]=false;window.mmkGA=true;if(geladen)return;geladen=true;
+    gtag("js",new Date());gtag("config",ID);
+    var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+ID;document.head.appendChild(s);}
+  function aus(){window["ga-disable-"+ID]=true;window.mmkGA=false;
+    // Google-Analytics-Cookies (_ga, _ga_…) auf allen Domain-Ebenen löschen
+    document.cookie.split(";").forEach(function(c){var n=c.split("=")[0].trim(),h=location.hostname.split(".");if(!/^_ga(_|$)/.test(n))return;
+      document.cookie=n+"=;max-age=0;path=/";for(var i=0;i<h.length-1;i++)document.cookie=n+"=;max-age=0;path=/;domain=."+h.slice(i).join(".");});}
+  var CSS=".einw{position:fixed;z-index:90;left:calc(16px + env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:min(430px,calc(100% - 32px));box-sizing:border-box;padding:20px 22px;background:#fff;color:var(--body,#3F3F46);border:1px solid var(--line,#E4E4E7);border-radius:16px;box-shadow:0 24px 60px -20px rgba(15,23,42,.35);font-family:var(--font-body,system-ui,sans-serif);font-size:14px;line-height:1.55}"
+    +".einw b{display:block;margin-bottom:6px;font-family:var(--font-head,system-ui,sans-serif);font-size:16px;font-weight:600;line-height:1.3;color:var(--ink,#0A0A0A)}"
+    +".einw p{margin:0}.einw a{color:var(--ink,#0A0A0A);text-decoration:underline;text-underline-offset:2px}"
+    +".einw .einw__stand{margin-top:8px;font-size:13px;color:var(--muted,#62626B)}"
+    +".einw__knoepfe{display:flex;gap:10px;margin-top:16px}"
+    +".einw__knoepfe button{flex:1 1 0;min-height:44px;padding:10px 16px;border:2px solid var(--ink,#0A0A0A);border-radius:60px;background:var(--ink,#0A0A0A);color:#fff;font-family:var(--font-btn,system-ui,sans-serif);font-size:15px;font-weight:700;line-height:1.2;cursor:pointer}"
+    +".einw__knoepfe button:hover{background:var(--accent-dark,#2A2A2E);border-color:var(--accent-dark,#2A2A2E)}"
+    +".einw__knoepfe button:focus-visible{outline:2px solid var(--ink,#0A0A0A);outline-offset:3px}"
+    +"@media (max-width:520px){.einw{right:calc(16px + env(safe-area-inset-right,0px));width:auto;padding:18px}}@media print{.einw{display:none}}";
+  function zeigen(){
+    var alt=document.getElementById("einw");if(alt)alt.remove();
+    if(!document.getElementById("einwCss")){var st=document.createElement("style");st.id="einwCss";st.textContent=CSS;document.head.appendChild(st);}
+    var w=lesen(),d=document.createElement("section");d.id="einw";d.className="einw";d.setAttribute("aria-labelledby","einwTitel");
+    d.innerHTML='<b id="einwTitel">Darf Google Analytics mitzählen?</b>'
+      +'<p>Mit deiner Zustimmung messen wir mit Google Analytics, welche Seiten und Funktionen genutzt werden. Dafür setzt Google Cookies und verarbeitet Nutzungsdaten, auch in den USA. Lehnst du ab, bleibt es bei unserer eigenen Statistik ohne Cookies. Ändern kannst du deine Wahl jederzeit unter <span class="nw">„Cookie-Einstellungen“</span> ganz unten auf der Seite. <a href="/datenschutz/#google-analytics">Mehr dazu</a></p>'
+      +(w?'<p class="einw__stand">Aktuell: '+(w==="ja"?"zugestimmt":"abgelehnt")+'.</p>':'')
+      +'<div class="einw__knoepfe"><button type="button" data-wahl="nein">Ablehnen</button><button type="button" data-wahl="ja">Zustimmen</button></div>';
+    d.addEventListener("click",function(e){var b=e.target.closest("button[data-wahl]");if(!b)return;var v=b.getAttribute("data-wahl");merken(v);if(v==="ja")an();else aus();d.remove();});
+    document.body.appendChild(d);return d;}
+  // Links mit data-einwilligung (Fußbereich, Datenschutz) öffnen den Hinweis erneut
+  document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-einwilligung]");if(!a)return;e.preventDefault();zeigen().querySelector("button").focus();});
+  var w=lesen();
+  if(w==="ja")an();
+  else if(!w){if(document.body)zeigen();else document.addEventListener("DOMContentLoaded",zeigen);}
+})();
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Datenschutz | MakeMyKI</title>
@@ -1064,7 +1105,7 @@ html.menu-offen .mobile-cta,html.menu-offen .kontakt{display:none}
 <section class="page-hero legal-hero"><div class="wrap"><div class="page-hero__copy" style="max-width:820px">
   <p class="crumbs rise"><a href="/">Start</a> / Datenschutzerklärung</p><h1 class="rise">Datenschutz&shy;erklärung</h1></div></div></section>
 <section class="section" style="padding-top:0"><div class="wrap"><div class="legal">
-<p>Stand: 28. Oktober 2026</p>
+<p>Stand: 27. November 2026</p>
 <h2>1. Allgemeine Hinweise</h2>
 <p>Der Schutz personenbezogener Daten ist uns wichtig. Diese Erklärung informiert über die Verarbeitung personenbezogener Daten beim Besuch dieser Website und bei der Kontaktaufnahme.</p>
 <p>Personenbezogene Daten sind alle Informationen, mit denen eine natürliche Person direkt oder indirekt identifiziert werden kann – einschließlich Name, <span class="nw">E-Mail-Adresse,</span> Telefonnummer und <span class="nw">IP-Adresse.</span></p>
@@ -1095,7 +1136,7 @@ html.menu-offen .mobile-cta,html.menu-offen .kontakt{display:none}
 <h2>8. <span class="nw">E-Mail-Kommunikation</span> über Google Workspace</h2>
 <p><strong>Anbieter:</strong> Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland</p>
 <p>Verarbeitete Daten: <span class="nw">E-Mail-Adresse,</span> Name, <span class="nw">E-Mail-Inhalt,</span> Anhänge, Kommunikationszeitpunkt, technische Metadaten.</p>
-<p>Über Google Workspace versenden wir auch die Anfragen aus den Formularen dieser Website (Abschnitt 7) und die Benachrichtigungen aus dem <span class="nw">KI-Röntgen</span> (Abschnitt 23) an unser eigenes Postfach. Die Daten werden dabei verschlüsselt an Google übertragen und in unserem Postfach gespeichert.</p>
+<p>Über Google Workspace versenden wir auch die Anfragen aus den Formularen dieser Website (Abschnitt 7) und die Benachrichtigungen aus dem <span class="nw">KI-Röntgen</span> (Abschnitt 24) an unser eigenes Postfach. Die Daten werden dabei verschlüsselt an Google übertragen und in unserem Postfach gespeichert.</p>
 <p><strong>Rechtsgrundlagen:</strong> Art. 6 Abs. 1 lit. b, f und c DSGVO. Google arbeitet auf Grundlage eines Auftragsverarbeitungsvertrags. Google kann Daten auch außerhalb der Europäischen Union beziehungsweise des Europäischen Wirtschaftsraums verarbeiten, unter Anwendung von Angemessenheitsbeschlüssen, dem <span class="nw">EU-U.S.</span> Data Privacy Framework oder Standardvertragsklauseln. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Datenschutzerklärung von Google</a></p>
 <h2>9. Terminbuchung über Calendly</h2>
 <p><strong>Anbieter:</strong> Calendly LLC, 115 E Main St, Ste A1B, Buford, GA 30518, USA. Der Terminbuchungslink leitet zu Calendly weiter.</p>
@@ -1104,24 +1145,31 @@ html.menu-offen .mobile-cta,html.menu-offen .kontakt{display:none}
 <h2>10. Externe Links</h2>
 <p>Die Website enthält Links zu externen Websites und Dritten. Wenn Sie einen externen Link anklicken, verlassen Sie unsere Website. Ab diesem Zeitpunkt gelten die Datenschutzbestimmungen des jeweiligen Anbieters. Wir haben keinen Einfluss darauf, welche personenbezogenen Daten durch externe Anbieter verarbeitet werden.</p>
 <h2>11. Cookies und vergleichbare Technologien</h2>
-<p>Nach aktuellem Stand setzen wir auf unserer Website keine einwilligungspflichtigen Analyse- oder Marketing-Cookies ein. Technisch notwendige Cookies können für Betrieb, Sicherheit oder Darstellung verwendet werden. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse). Zur cookielosen Besucherstatistik siehe Abschnitt 12.</p>
+<p>Technisch notwendige Cookies und vergleichbare Speicherungen können für Betrieb, Sicherheit oder Darstellung verwendet werden. Dazu gehört, dass wir Ihre Auswahl im <span class="nw">Cookie-Hinweis</span> im lokalen Speicher Ihres Browsers (localStorage) ablegen, damit wir Sie nicht bei jedem Seitenaufruf erneut fragen; nach 12 Monaten fragen wir erneut. Rechtsgrundlage: § 25 Abs. 2 Nr. 2 TDDDG und Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse).</p>
+<p>Cookies zur Webanalyse mit Google Analytics werden nur gesetzt, wenn Sie im <span class="nw">Cookie-Hinweis</span> zustimmen (siehe Abschnitt 13). Marketing-Cookies setzen wir nicht ein. Zur cookielosen Besucherstatistik siehe Abschnitt 12.</p>
 <h2>12. Besucherstatistik</h2>
 <p>Um zu verstehen, wie unsere Website genutzt wird, erstellen wir eine eigene, cookielose Besucherstatistik. Beim Aufruf einer Seite werden Zeitpunkt, aufgerufene Seite, die Domain der verweisenden Website, der Gerätetyp (Desktop, Mobil oder Tablet) sowie Klicks auf Kontaktmöglichkeiten (Terminbuchung, Telefon, E-Mail, WhatsApp) und abgeschickte Anfragen erfasst.</p>
 <p>Um Besucher zählen zu können, bilden wir aus IP-Adresse und Browserkennung zusammen mit einem täglich wechselnden Zufallswert einen Kennwert. Die IP-Adresse selbst wird nicht gespeichert, der Zufallswert wird täglich gelöscht, sodass Besuche an verschiedenen Tagen nicht miteinander verknüpft werden können. Es werden keine Cookies gesetzt und keine Daten an Dritte weitergegeben; die Auswertung erfolgt ausschließlich auf unserem Server bei Hetzner. Die Rohdaten werden nach 90 Tagen gelöscht.</p>
 <p>Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der Analyse und Verbesserung unseres Webangebots). Sie können der Erfassung jederzeit <a href="/statistik/ignorieren.php">hier widersprechen</a>; dabei wird ein Cookie gesetzt, das ausschließlich diesen Widerspruch speichert.</p>
-<h2>13. Keine Newsletter-Anmeldung</h2>
+<h2 id="google-analytics">13. Webanalyse mit Google Analytics</h2>
+<p><strong>Anbieter:</strong> Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland („Google“).</p>
+<p>Wenn Sie im <span class="nw">Cookie-Hinweis</span> zustimmen, nutzen wir Google Analytics 4, um zu verstehen, wie Besucher unsere Website nutzen, und um sie zu verbessern. Erst nach Ihrer Zustimmung wird das Analyseskript von Google geladen. Google setzt dann Cookies (<span class="nw">„_ga“</span> und <span class="nw">„_ga_1VW6J8CF9L“</span>), die Ihren Browser bei weiteren Besuchen wiedererkennen und bis zu 2 Jahre gespeichert bleiben.</p>
+<p>Verarbeitete Daten: aufgerufene Seiten, Zeitpunkt und Dauer des Besuchs, verweisende Website, Klicks, Scrolltiefe und die Nutzung von Funktionen dieser Website (zum Beispiel der Start einer Analyse im <span class="nw">KI-Röntgen</span> oder des Diktats), Geräte- und Browserinformationen, Bildschirmauflösung, Spracheinstellung, ungefährer Standort (Land, Region, Stadt) sowie eine zufällig erzeugte Kennung aus dem Cookie. Ihre <span class="nw">IP-Adresse</span> wird an Google übertragen, in Google Analytics 4 aber nicht protokolliert oder gespeichert. Wir werten die Daten nur zusammengefasst aus und führen sie nicht mit anderen Daten über Sie zusammen. Ereignisdaten werden in Google Analytics spätestens nach 14 Monaten gelöscht.</p>
+<p><strong>Rechtsgrundlage:</strong> Ihre Einwilligung nach § 25 Abs. 1 TDDDG und Art. 6 Abs. 1 lit. a DSGVO. Die Einwilligung ist freiwillig; ohne sie bleibt es bei der Besucherstatistik aus Abschnitt 12. Sie können sie jederzeit mit Wirkung für die Zukunft widerrufen: <a href="#google-analytics" data-einwilligung><span class="nw">Cookie-Einstellungen</span> öffnen</a>. Den Link <span class="nw">„Cookie-Einstellungen“</span> finden Sie außerdem im Fußbereich jeder Seite. Beim Widerruf werden die <span class="nw">Google-Analytics-Cookies</span> in Ihrem Browser gelöscht.</p>
+<p><strong>Auftragsverarbeitung und Drittland:</strong> Google verarbeitet die Daten in unserem Auftrag auf Grundlage eines Auftragsverarbeitungsvertrags (Art. 28 DSGVO). Dabei kann eine Übermittlung an Google LLC in den USA erfolgen. Google LLC ist unter dem <span class="nw">EU-U.S.</span> Data Privacy Framework zertifiziert; ergänzend gelten Standardvertragsklauseln. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Datenschutzerklärung von Google</a> · <a href="https://support.google.com/analytics/answer/6004245?hl=de" target="_blank" rel="noopener">Google Analytics und Datenschutz</a></p>
+<h2>14. Keine Newsletter-Anmeldung</h2>
 <p>Auf unserer Website wird derzeit keine Newsletter-Anmeldung angeboten. Bei zukünftigem Angebot erfolgt eine separate Information über Datenverarbeitung, Anmeldung, Versanddienstleister und Widerrufsmöglichkeiten.</p>
-<h2>14. Verarbeitung im Rahmen von Kunden- und Geschäftsbeziehungen</h2>
+<h2>15. Verarbeitung im Rahmen von Kunden- und Geschäftsbeziehungen</h2>
 <p>Bei Geschäftsbeziehungen werden folgende Daten verarbeitet: Name, Kontaktdaten, Unternehmen, Position, Kommunikationsinhalte, Angebots- und Vertragsdaten, Rechnungsdaten, Zahlungsdaten, projektbezogene Informationen.</p>
 <p><strong>Zwecke:</strong> Vorvertragliche Maßnahmen, Vertragserfüllung, Kundenkommunikation, Projektabwicklung, Rechnungsstellung, gesetzliche Pflichten.</p>
 <p><strong>Rechtsgrundlagen:</strong> Art. 6 Abs. 1 lit. b, c und f DSGVO. Berechtigtes Interesse: ordnungsgemäße Geschäftstätigkeit, Dokumentation und Rechtsschutz.</p>
-<h2>15. Empfänger personenbezogener Daten</h2>
-<p>Daten werden nur an Dritte weitergegeben, wenn dies zur Erfüllung der genannten Zwecke erforderlich ist, eine gesetzliche Pflicht besteht, eine Einwilligung vorliegt oder ein berechtigtes Interesse besteht. Mögliche Empfänger: Hosting-Anbieter (Hetzner), Domain-Anbieter (netcup), <span class="nw">IT-Dienstleister,</span> <span class="nw">E-Mail-Anbieter</span> (Google Workspace), <span class="nw">KI-Dienstleister</span> (Anthropic), Terminbuchungsdienstleister (Calendly), Steuerberater, Zahlungsdienstleister, Behörden. Eine Weitergabe an Dritte zu Werbezwecken erfolgt nicht.</p>
-<h2>16. Übermittlung in Drittländer</h2>
-<p>Übermittlungen in Länder außerhalb der EU/EWR können bei internationalen Anbietern erfolgen (z. B. Google Workspace, Calendly, Anthropic). Übermittlungen erfolgen nur mit geeigneter Rechtsgrundlage: Angemessenheitsbeschluss, Standardvertragsklauseln, <span class="nw">EU-U.S.</span> Data Privacy Framework oder andere geeignete Garantien.</p>
-<h2>17. Speicherdauer</h2>
+<h2>16. Empfänger personenbezogener Daten</h2>
+<p>Daten werden nur an Dritte weitergegeben, wenn dies zur Erfüllung der genannten Zwecke erforderlich ist, eine gesetzliche Pflicht besteht, eine Einwilligung vorliegt oder ein berechtigtes Interesse besteht. Mögliche Empfänger: Hosting-Anbieter (Hetzner), Domain-Anbieter (netcup), <span class="nw">IT-Dienstleister,</span> <span class="nw">E-Mail-Anbieter</span> (Google Workspace), Webanalyse (Google Analytics, nur mit Ihrer Einwilligung), <span class="nw">KI-Dienstleister</span> (Anthropic), Terminbuchungsdienstleister (Calendly), Steuerberater, Zahlungsdienstleister, Behörden. Eine Weitergabe an Dritte zu Werbezwecken erfolgt nicht.</p>
+<h2>17. Übermittlung in Drittländer</h2>
+<p>Übermittlungen in Länder außerhalb der EU/EWR können bei internationalen Anbietern erfolgen (z. B. Google Workspace, Google Analytics, Calendly, Anthropic). Übermittlungen erfolgen nur mit geeigneter Rechtsgrundlage: Angemessenheitsbeschluss, Standardvertragsklauseln, <span class="nw">EU-U.S.</span> Data Privacy Framework oder andere geeignete Garantien.</p>
+<h2>18. Speicherdauer</h2>
 <p>Wir speichern personenbezogene Daten nur so lange, wie dies für die jeweiligen Zwecke erforderlich ist. Anfrage-Daten werden gelöscht, wenn die Anfrage abschließend bearbeitet wurde – sofern keine gesetzlichen Aufbewahrungspflichten oder berechtigten Interessen entgegenstehen. Vertrags- und Geschäftsdaten werden für die Dauer der Geschäftsbeziehung und darüber hinaus im Rahmen gesetzlicher Aufbewahrungspflichten gespeichert, die sich aus handels- und steuerrechtlichen Vorschriften ergeben.</p>
-<h2>18. Ihre Rechte</h2>
+<h2>19. Ihre Rechte</h2>
 <p>Sie haben folgende Rechte gemäß DSGVO:</p>
 <ul><li>Recht auf Auskunft nach Art. 15 DSGVO</li>
 <li>Recht auf Berichtigung nach Art. 16 DSGVO</li>
@@ -1133,23 +1181,23 @@ html.menu-offen .mobile-cta,html.menu-offen .kontakt{display:none}
 <li>Recht auf Beschwerde bei einer Datenschutzaufsichtsbehörde nach Art. 77 DSGVO</li>
 </ul>
 <p>Zur Ausübung Ihrer Rechte wenden Sie sich an: <a href="mailto:info@makemyki.de">info@makemyki.de</a></p>
-<h2>19. Widerruf einer Einwilligung</h2>
-<p>Wenn eine Verarbeitung auf Ihrer Einwilligung beruht, können Sie diese Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen. Die Rechtmäßigkeit der Verarbeitung, die bis zum Widerruf aufgrund der Einwilligung erfolgt ist, bleibt vom Widerruf unberührt.</p>
-<h2>20. Widerspruch gegen Verarbeitung auf Grundlage berechtigter Interessen</h2>
+<h2>20. Widerruf einer Einwilligung</h2>
+<p>Wenn eine Verarbeitung auf Ihrer Einwilligung beruht, können Sie diese Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen. Die Rechtmäßigkeit der Verarbeitung, die bis zum Widerruf aufgrund der Einwilligung erfolgt ist, bleibt vom Widerruf unberührt. Ihre Einwilligung in Google Analytics widerrufen Sie über den Link <a href="#google-analytics" data-einwilligung><span class="nw">„Cookie-Einstellungen“</span></a> im Fußbereich jeder Seite.</p>
+<h2>21. Widerspruch gegen Verarbeitung auf Grundlage berechtigter Interessen</h2>
 <p>Bei Datenverarbeitung nach Art. 6 Abs. 1 lit. f DSGVO besteht ein Widerspruchsrecht aus Gründen, die sich aus Ihrer besonderen Situation ergeben. Nach Widerspruch werden Daten nur weiter verarbeitet, wenn zwingende schutzwürdige Gründe für die Verarbeitung vorliegen oder die Verarbeitung der Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen dient.</p>
-<h2>21. Beschwerderecht bei der Aufsichtsbehörde</h2>
+<h2>22. Beschwerderecht bei der Aufsichtsbehörde</h2>
 <p>Sie können sich bei einer Datenschutzaufsichtsbehörde beschweren, wenn Sie der Ansicht sind, dass die Verarbeitung Ihrer personenbezogenen Daten gegen Datenschutzrecht verstößt. Zuständig für Rheinland-Pfalz:</p>
 <p>Der Landesbeauftragte für den Datenschutz und die Informationsfreiheit Rheinland-Pfalz · Hintere Bleiche 34 · 55116 Mainz · Postfach 30 40 · 55020 Mainz · <a href="tel:+496131892000">+49 6131 8920-0</a> · <a href="mailto:poststelle@datenschutz.rlp.de">poststelle@datenschutz.rlp.de</a> · <a href="https://www.datenschutz.rlp.de" target="_blank" rel="noopener">www.datenschutz.rlp.de</a></p>
-<h2>22. Automatisierte Entscheidungsfindung und Profiling</h2>
+<h2>23. Automatisierte Entscheidungsfindung und Profiling</h2>
 <p>Eine automatisierte Entscheidungsfindung einschließlich Profiling im Sinne von Art. 22 DSGVO findet auf dieser Website nicht statt.</p>
-<h2 id="ki-roentgen">23. <span class="nw">KI-Röntgen</span> auf der Startseite</h2>
+<h2 id="ki-roentgen">24. <span class="nw">KI-Röntgen</span> auf der Startseite</h2>
 <p><strong>Anbieter:</strong> Anthropic Ireland, Limited, 6th Floor, South Bank House, Barrow Street, Dublin 4, D04 TR29, Irland (Muttergesellschaft: Anthropic PBC, 548 Market St, PMB 90375, San Francisco, CA 94104, USA)</p>
 <p>Wenn Sie im <span class="nw">KI-Röntgen</span> einen Ablauf beschreiben, wird Ihre Beschreibung über eine verschlüsselte Verbindung an unseren Webserver (makemyki.de) und von dort zur Auswertung an Anthropic übermittelt, dessen <span class="nw">KI-Modell</span> Claude die Analyse erstellt. Anthropic erhält nur den Text Ihrer Beschreibung, keine <span class="nw">IP-Adresse</span> und keine anderen Angaben zu Ihrer Person. Anthropic verarbeitet die Daten als Auftragsverarbeiter auf Grundlage eines Auftragsverarbeitungsvertrags (Art. 28 DSGVO), nutzt sie nach seinen Vertragsbedingungen nicht zum Training seiner <span class="nw">KI-Modelle</span> und löscht sie in der Regel innerhalb von 30 Tagen. Anthropic kann die Daten auch in den USA verarbeiten; die Übermittlung erfolgt auf Grundlage der <span class="nw">EU-Standardvertragsklauseln.</span> <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">Datenschutzerklärung von Anthropic</a></p>
 <p>Wir speichern Ihre Beschreibung mit Datum, aber ohne <span class="nw">IP-Adresse</span> oder andere Kennungen bis zu 12 Monate auf unserem Webserver, um das Angebot zu verbessern. Zusätzlich erhalten wir Beschreibung und Analyse als <span class="nw">E-Mail</span> über Google Workspace (siehe Abschnitt 8); auch diese <span class="nw">E-Mails</span> löschen wir spätestens nach 12 Monaten. Zum Schutz vor Missbrauch begrenzen wir die Zahl der Auswertungen je Besucher. Dafür bilden wir aus Ihrer <span class="nw">IP-Adresse</span> einen täglich wechselnden Kennwert (Hash), aus dem sich die <span class="nw">IP-Adresse</span> nicht ablesen lässt, und verwerfen ihn nach einer Stunde.</p>
 <p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer interaktiven Produktvorstellung und am Schutz vor Missbrauch). Bitte geben Sie keine Namen, personenbezogenen oder vertraulichen Daten in das Feld ein. Wenn Sie im Anschluss an die Analyse eine Anfrage absenden, gilt Abschnitt 7.</p>
-<h2 id="diktat">24. Diktierfunktion im Anfrageformular</h2>
-<p>Im Feld „Sonstige Hinweise“ des <span class="nw">KI-Röntgens</span> können Sie Text per Mikrofon diktieren. Die Aufnahme läuft nur, solange Sie den Mikrofon-Knopf gedrückt halten, und erst nachdem Sie den Mikrofonzugriff in Ihrem Browser erlaubt haben. Die Spracherkennung übernimmt Ihr Browser; je nach Browser wird die Aufnahme dafür an den Browseranbieter übertragen (bei Google Chrome an Google, bei Safari an Apple, bei Microsoft Edge an Microsoft), gegebenenfalls auch in die USA. Es gelten die Datenschutzhinweise des jeweiligen Anbieters. Den erkannten Text senden wir anschließend an unseren Webserver (makemyki.de) und von dort an Anthropic (siehe Abschnitt 23), um Satzzeichen und Erkennungsfehler zu korrigieren; für Auftragsverarbeitung und Übermittlung in die USA gilt das dort Gesagte. Wir speichern weder die Aufnahme noch den Text auf unserem Server; für den Missbrauchsschutz gilt ebenfalls Abschnitt 23. Der geglättete Text erscheint nur in Ihrem Formularfeld und wird erst mit dem Absenden der Anfrage an uns übermittelt. Rechtsgrundlage ist Ihre Einwilligung durch die Nutzung der Funktion (Art. 6 Abs. 1 lit. a DSGVO). Sie können das Feld jederzeit auch ohne Diktat ausfüllen.</p>
-<h2>25. Änderung dieser Datenschutzerklärung</h2>
+<h2 id="diktat">25. Diktierfunktion im Anfrageformular</h2>
+<p>Im Feld „Sonstige Hinweise“ des <span class="nw">KI-Röntgens</span> können Sie Text per Mikrofon diktieren. Die Aufnahme läuft nur, solange Sie den Mikrofon-Knopf gedrückt halten, und erst nachdem Sie den Mikrofonzugriff in Ihrem Browser erlaubt haben. Die Spracherkennung übernimmt Ihr Browser; je nach Browser wird die Aufnahme dafür an den Browseranbieter übertragen (bei Google Chrome an Google, bei Safari an Apple, bei Microsoft Edge an Microsoft), gegebenenfalls auch in die USA. Es gelten die Datenschutzhinweise des jeweiligen Anbieters. Den erkannten Text senden wir anschließend an unseren Webserver (makemyki.de) und von dort an Anthropic (siehe Abschnitt 24), um Satzzeichen und Erkennungsfehler zu korrigieren; für Auftragsverarbeitung und Übermittlung in die USA gilt das dort Gesagte. Wir speichern weder die Aufnahme noch den Text auf unserem Server; für den Missbrauchsschutz gilt ebenfalls Abschnitt 24. Der geglättete Text erscheint nur in Ihrem Formularfeld und wird erst mit dem Absenden der Anfrage an uns übermittelt. Rechtsgrundlage ist Ihre Einwilligung durch die Nutzung der Funktion (Art. 6 Abs. 1 lit. a DSGVO). Sie können das Feld jederzeit auch ohne Diktat ausfüllen.</p>
+<h2>26. Änderung dieser Datenschutzerklärung</h2>
 <p>Wir behalten uns vor, diese Datenschutzerklärung anzupassen, wenn sich die Website, eingesetzte Dienste, rechtliche Anforderungen oder unsere Datenverarbeitungsprozesse ändern. Es gilt die jeweils auf dieser Website veröffentlichte aktuelle Fassung.</p>
 </div></div></section>
 </main>
@@ -1162,7 +1210,7 @@ html.menu-offen .mobile-cta,html.menu-offen .kontakt{display:none}
       <div class="footer__partners"><span>In Kooperation mit</span><a href="https://makemypage.de" target="_blank" rel="noopener"><img src="/bild/?n=logo-makemypage" alt="MakeMyPage" height="26" loading="lazy"></a><a href="https://makemysale.de" target="_blank" rel="noopener"><img src="/bild/?n=logo-makemysale" alt="MakeMySale" height="26" loading="lazy"></a></div></div>
     <div><h4>Leistungen</h4><ul><li><a href="/leistungen/prozess-check/">SIPOC-Prozess-Check</a></li><li><a href="/leistungen/angebotskalkulation/">Angebotskalkulation</a></li><li><a href="/leistungen/ki-telefonie/"><span class="nw">KI-Telefonassistent</span></a></li><li><a href="/leistungen/wissensassistent/">Wissensassistent</a></li><li><a href="/leistungen/content-automation/">Content-Automation</a></li><li><a href="/leistungen/softwaretools/">Individuelle Softwaretools</a></li></ul></div>
     <div><h4>Unternehmen</h4><ul><li><a href="/ki-check/"><span class="nw">KI-Check</span></a></li><li><a href="/referenzen/">Referenzen</a></li><li><a href="/ueber-uns/">Über uns</a></li><li><a href="/kontakt/">Kontakt</a></li><li><a href="https://makemypage.de" target="_blank" rel="noopener">MakeMyPage</a></li><li><a href="https://makemysale.de" target="_blank" rel="noopener">MakeMySale</a></li></ul></div>
-    <div><h4>Rechtliches</h4><ul><li><a href="/impressum/">Impressum</a></li><li><a href="/datenschutz/">Datenschutz</a></li></ul></div>
+    <div><h4>Rechtliches</h4><ul><li><a href="/impressum/">Impressum</a></li><li><a href="/datenschutz/">Datenschutz</a></li><li><a href="/datenschutz/#google-analytics" data-einwilligung>Cookie-Einstellungen</a></li></ul></div>
   </div>
   <div class="footer__bottom"><span>Copyright © 2026 MakeMyKI | <span class="nw">KI-Beratung</span> &amp; Prozessautomatisierung</span><span class="claim">Pragmatisch<span>|</span>Robust<span>|</span>Messbar</span></div>
 </div></footer>
@@ -1272,8 +1320,8 @@ html.menu-offen .mobile-cta,html.menu-offen .kontakt{display:none}
   var U="/statistik/erfassen.php";
   function senden(d){try{d.p=location.pathname;var j=JSON.stringify(d);if(navigator.sendBeacon){navigator.sendBeacon(U,new Blob([j],{type:"text/plain"}));}else{fetch(U,{method:"POST",body:j,keepalive:true});}}catch(e){}}
   senden({t:"pv",r:document.referrer});
-  // Vorhandene gtag-Ereignisse (KI-Röntgen, Diktat) in die eigene Statistik umleiten
-  if(!window.gtag)window.gtag=function(a,n){if(a==="event"&&n)senden({t:"ev",e:String(n)});};
+  // gtag-Ereignisse (KI-Röntgen, Diktat) in die eigene Statistik schreiben; an Google Analytics gehen sie nur nach Zustimmung
+  var ga=window.gtag;window.gtag=function(a,n){if(a==="event"&&n)senden({t:"ev",e:String(n)});if(ga)ga.apply(this,arguments);};
   document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a)return;var h=a.getAttribute("href")||"";
     var n=/calendly\.com/.test(h)?"erstgespraech_klick":/^tel:/.test(h)?"anruf_klick":/^mailto:/.test(h)?"mail_klick":/wa\.me/.test(h)?"whatsapp_klick":"";if(n)senden({t:"ev",e:n});},true);
 })();

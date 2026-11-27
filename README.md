@@ -65,6 +65,15 @@ Eigene, cookielose Statistik ohne Drittanbieter (`/statistik/`):
 
 Vorschau ohne Versand: `https://makemyki.de/statistik/bericht.php?schluessel=<BERICHT_SCHLUESSEL>&vorschau=1`. Eigene Besuche ausschließen: auf jedem eigenen Gerät einmal `https://makemyki.de/statistik/ignorieren.php` aufrufen.
 
+## Google Analytics (nur mit Einwilligung)
+
+Zusätzlich ist Google Analytics 4 (`G-1VW6J8CF9L`) eingebunden, aber erst nach Zustimmung im Cookie-Hinweis:
+
+- Der Code steht auf jeder Seite direkt nach `<head>`. Ohne Zustimmung wird `gtag.js` nicht geladen und `gtag()` verwirft alle Aufrufe.
+- Die Wahl liegt im localStorage (`mmk_einwilligung`, 12 Monate gültig). Links mit `data-einwilligung` (Fußbereich „Cookie-Einstellungen“, Datenschutz Abschnitt 13) öffnen den Hinweis erneut; Ablehnen löscht die `_ga`-Cookies.
+- Die eigene Statistik (unten im Body) hängt sich an `gtag()`: Ereignisse wie `ki_roentgen` gehen immer an die eigene Statistik und nur nach Zustimmung auch an Google.
+- Änderungen am Code immer auf allen Seiten gleich vornehmen.
+
 ## Lokal ansehen
 
 Ohne PHP (Formulare werden nur in der Konsole ausgegeben, keine Mail, KI-Röntgen und Diktat laufen nicht):
