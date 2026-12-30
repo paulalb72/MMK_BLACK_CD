@@ -742,6 +742,10 @@ img.avatar{object-fit:cover;padding:0}
 .kicker-line{font-family:var(--font-btn);font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .cases__more{margin-top:32px;display:flex;justify-content:center}
 .pill-note{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);background:var(--tint);padding:6px 12px;border-radius:60px}
+/* Gesichter im Kontakt-Knopf, Thorben und Paul im Wechsel (30.12.2026) */
+.kg{position:absolute;inset:0;border-radius:50%;background-size:cover;background-position:center}
+.kg2{animation:kgwechsel 10s ease-in-out infinite}
+@keyframes kgwechsel{0%,44%{opacity:0}50%,94%{opacity:1}100%{opacity:0}}
 .kontakt-knopf.is-logo{background-size:70%;background-repeat:no-repeat;background-position:center;background-color:#0A0A0A}
 .mcta-kontakt.is-logo{background-size:72%;background-repeat:no-repeat;background-position:center;background-color:#0A0A0A}
 .kk-duo{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:10px;margin-top:2px}
@@ -1219,7 +1223,7 @@ html.menu-offen .mobile-cta,html.menu-offen .kontakt{display:none}
 <div class="mobile-cta">
   <a class="btn btn--primary" href="https://calendly.com/makemyki-info" target="_blank" rel="noopener">Erstgespräch</a>
   <a class="btn btn--outline" href="/kontakt/#anfrage">Anfrage</a>
-  <button type="button" class="mcta-kontakt is-logo" id="mctaKontakt" aria-expanded="false" aria-controls="kkarte" aria-label="Kontakt zu MakeMyKI öffnen" style="background-image:url(/bild/?n=ki-icon-180)"></button>
+  <button type="button" class="mcta-kontakt" id="mctaKontakt" aria-expanded="false" aria-controls="kkarte" aria-label="Kontakt zu MakeMyKI öffnen"><span class="kg" aria-hidden="true" style="background-image:url(/bild/?n=thorben-rund&amp;v=2)"></span><span class="kg kg2" aria-hidden="true" style="background-image:url(/bild/?n=paul-rund&amp;v=2)"></span></button>
 </div>
 <div class="kontakt" id="kontaktKnopf">
   <div class="kkarte" id="kkarte" hidden>
@@ -1233,7 +1237,7 @@ html.menu-offen .mobile-cta,html.menu-offen .kontakt{display:none}
     <div class="kk-duo"><div><img src="/bild/?n=thorben-rund&amp;v=2" alt="" width="34" height="34"><span><b>Thorben Kußler</b><a href="tel:+4917661623665">+49 176 61623665</a></span></div><div><img src="/bild/?n=paul-rund&amp;v=2" alt="" width="34" height="34"><span><b>Paul Alberts</b><a href="tel:+4917672971823">+49 176 72971823</a></span></div></div>
   </div>
   <div class="kontakt-row"><span class="kontakt-fahne" id="kfahne">Fragen? Wir helfen gern.</span>
-  <button type="button" class="kontakt-knopf is-logo" id="kknopf" aria-expanded="false" aria-controls="kkarte" aria-label="Kontakt zu MakeMyKI öffnen" style="background-image:url(/bild/?n=ki-icon-180)"></button></div>
+  <button type="button" class="kontakt-knopf" id="kknopf" aria-expanded="false" aria-controls="kkarte" aria-label="Kontakt zu MakeMyKI öffnen"><span class="kg" aria-hidden="true" style="background-image:url(/bild/?n=thorben-rund&amp;v=2)"></span><span class="kg kg2" aria-hidden="true" style="background-image:url(/bild/?n=paul-rund&amp;v=2)"></span></button></div>
 </div>
 
 <script>
