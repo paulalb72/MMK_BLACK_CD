@@ -1187,6 +1187,20 @@ html.menu-offen .mobile-cta,html.menu-offen .kontakt{display:none}
 .lf__form .btn{width:100%;background:#fff;color:#0A0A0A;border-color:#fff;font-size:18px;padding:18px 24px;white-space:normal}.lf__form .btn:hover{background:#E4E4E7;border-color:#E4E4E7;color:#0A0A0A}.lf__form .btn[disabled]{opacity:.65;cursor:default}
 .lf__ok{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.5;cursor:pointer}.lf__ok input{flex:none;width:20px;height:20px;margin:1px 0 0;accent-color:#fff}
 .lf__klein{font-size:13px;line-height:1.5;color:rgba(255,255,255,.74)}.lf__klein a{color:#fff;text-decoration:underline}
+/* Leitfaden Vorschau vergroessern (30.12.2026) */
+.lf__bild{position:relative;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:zoom-in}
+.lf__lupe{position:absolute;left:50%;bottom:0;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:40px;background:rgba(10,10,10,.86);color:#fff;font-family:var(--font-btn);font-weight:700;font-size:14px;line-height:1.2;white-space:nowrap}
+.lf__bild:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.lfz{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#26262b;color:#fff;overflow:hidden}
+.lfz[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}.lfz::backdrop{background:#26262b}
+.lfz__kopf,.lfz__fuss{display:flex;align-items:center;gap:12px;padding:10px 16px;background:#141416}
+.lfz__kopf{padding-top:max(10px,env(safe-area-inset-top,0px));justify-content:flex-end}.lfz__kopf strong{margin-right:auto;font-family:var(--font-head);font-size:16px}
+.lfz__fuss{justify-content:center;padding-bottom:max(10px,env(safe-area-inset-bottom,0px))}
+.lfz button{font-family:var(--font-btn);font-weight:700;font-size:15px;min-height:44px;padding:8px 18px;border-radius:40px;border:2px solid rgba(255,255,255,.35);background:transparent;color:#fff;cursor:pointer}
+.lfz button:hover{border-color:#fff}.lfz button:focus-visible{outline:3px solid #fff;outline-offset:2px}.lfz .lfz__los{background:#fff;color:#0A0A0A;border-color:#fff}
+.lfz__flaeche{overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:16px}
+.lfz__flaeche img{display:block;max-width:none;height:auto;width:max(100%,1500px);margin:auto;cursor:zoom-in}.lfz.is-nah .lfz__flaeche img{width:2600px;cursor:zoom-out}
+@media(max-width:760px){.lfz__flaeche{padding:8px}.lfz__flaeche img{width:1250px}.lfz.is-nah .lfz__flaeche img{width:2200px}}
 @media(max-width:900px){.lf{grid-template-columns:minmax(0,1fr);gap:28px;padding:28px 22px 32px}}
 @media(prefers-reduced-motion:reduce){.lf__bild img{transition:none}}
 </style>
@@ -1401,7 +1415,7 @@ html.menu-offen .mobile-cta,html.menu-offen .kontakt{display:none}
 })();
 </script><section class="section section--tint" aria-labelledby="leitfaden-titel"><div class="wrap">
 <div class="lf reveal" id="leitfaden">
-<label class="lf__bild" for="lf-mail"><img src="/bild/?n=leitfaden-ki-vorschau" alt="Vier Seiten aus dem Leitfaden Sichere Softwareentwicklung mit KI" width="1300" height="865" loading="lazy"></label>
+<button type="button" class="lf__bild" id="lfBild" aria-label="Vorschau des Leitfadens vergrößern"><img src="/bild/?n=leitfaden-ki-vorschau" alt="Vier Seiten aus dem Leitfaden Sichere Softwareentwicklung mit KI" width="1300" height="865" loading="lazy"><span class="lf__lupe"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.8v5.4M7.8 10.5h5.4"/></svg>Zum Lesen vergrößern</span></button>
 <div class="lf__text"><span class="lf__marke">Leitfaden als PDF</span><h2 id="leitfaden-titel">Schnell entwickeln mit KI. Ohne die Kontrolle abzugeben.</h2>
 <ul><li>Sechs typische Fehler aus der Praxis</li><li>Welche Daten eine KI sehen darf und welche nicht</li><li>Checkliste, bevor eine Anwendung live geht</li></ul>
 <form class="lf__form" id="lfForm" method="post" action="/api/leitfaden.php">
@@ -1783,5 +1797,14 @@ html.menu-offen .mobile-cta,html.menu-offen .kontakt{display:none}
 })();
 </script>
 <script>(function(){var f=document.getElementById('lfForm');if(!f)return;var b=f.querySelector('button'),t=b.textContent;f.addEventListener('submit',function(){b.disabled=true;b.textContent='Leitfaden wird geöffnet';});window.addEventListener('pageshow',function(){b.disabled=false;b.textContent=t;});})();</script>
+<dialog class="lfz" id="lfZoom" aria-label="Vorschau des Leitfadens"><div class="lfz__kopf"><strong>Vorschau</strong><button type="button" data-lfz="nah">Größer</button><button type="button" data-lfz="zu">Schließen</button></div><div class="lfz__flaeche" tabindex="0"><img alt="Vier Seiten aus dem Leitfaden Sichere Softwareentwicklung mit KI, vergrößert" width="2600" height="1730"></div><div class="lfz__fuss"><button type="button" class="lfz__los" data-lfz="los">Ganzen Leitfaden öffnen</button></div></dialog>
+<script>(function(){var d=document.getElementById('lfZoom'),a=document.getElementById('lfBild');if(!d||!a||!d.showModal)return;var i=d.querySelector('img'),f=d.querySelector('.lfz__flaeche'),n=d.querySelector('[data-lfz=nah]'),los=false;
+function nah(x,y){var w=i.offsetWidth,h=i.offsetHeight;var an=d.classList.toggle('is-nah');n.textContent=an?'Kleiner':'Größer';f.scrollLeft=x*i.offsetWidth/w-f.clientWidth/2;f.scrollTop=y*i.offsetHeight/h-f.clientHeight/2;}
+a.addEventListener('click',function(){if(!i.getAttribute('src'))i.src='/bild/?n=leitfaden-ki-gross';los=false;d.classList.remove('is-nah');n.textContent='Größer';document.documentElement.style.overflow='hidden';d.showModal();f.scrollLeft=0;f.scrollTop=0;});
+i.addEventListener('click',function(e){nah(e.offsetX,e.offsetY);});
+n.addEventListener('click',function(){nah(f.scrollLeft+f.clientWidth/2,f.scrollTop+f.clientHeight/2);});
+d.querySelector('[data-lfz=zu]').addEventListener('click',function(){d.close();});
+d.querySelector('[data-lfz=los]').addEventListener('click',function(){los=true;d.close();});
+d.addEventListener('close',function(){document.documentElement.style.overflow='';if(los){var m=document.getElementById('lf-mail');m.scrollIntoView({block:'center'});m.focus({preventScroll:true});}});})();</script>
 </body>
 </html>
