@@ -72,6 +72,7 @@ $AKTIONEN = [
     'anfrage_gesendet'    => 'Anfragen über das Formular',
     'anfrage_kicheck'     => '… davon mit kostenlosem KI-Check',
     'anfrage_roentgen'    => 'Anfragen aus dem KI-Röntgen',
+    'leitfaden_angefordert' => 'Leitfaden angefordert',
     'erstgespraech_klick' => 'Klicks auf „Erstgespräch buchen“ (Calendly)',
     'ki_roentgen'         => 'KI-Röntgen-Analysen durchgeführt',
     'ki_roentgen_cta'     => 'Klicks auf „Anfrage“ im KI-Röntgen',

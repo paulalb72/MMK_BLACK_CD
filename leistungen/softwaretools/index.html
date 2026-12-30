@@ -1279,6 +1279,22 @@ html.menu-offen .mobile-cta,html.menu-offen .kontakt{display:none}
   .promo-bar__text,.promo-bar a.promo-bar__link{display:none}
   .promo-bar a.promo-bar__kurz{display:inline-block;padding-block:0;text-decoration:none}
 }
+
+/* Leitfaden mit E-Mail (30.12.2026) */
+.lf{scroll-margin-top:80px;background:linear-gradient(120deg,#4a4a52 0%,#26262b 55%,#141416 100%);border-radius:24px;padding:44px 48px 44px 36px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:44px;align-items:center;overflow:hidden;color:rgba(255,255,255,.86)}
+.lf__bild{display:block;cursor:pointer}.lf__bild img{width:100%;height:auto;transition:transform .3s ease}.lf__bild:hover img{transform:scale(1.02)}
+.lf__text{display:grid;gap:18px;min-width:0}.lf__text h2{color:#fff;font-size:clamp(26px,2.5vw,34px)}
+.lf__marke{font-family:var(--font-btn);font-weight:800;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#C9C9D1}
+.lf__text ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:16px;line-height:1.5}.lf__text li{position:relative;padding-left:28px}
+.lf__text li::before{content:"";position:absolute;left:3px;top:7px;width:13px;height:7px;border-left:2.5px solid #fff;border-bottom:2.5px solid #fff;transform:rotate(-45deg)}
+.lf__form{display:grid;gap:12px;margin:4px 0 0}.lf__form .lf__lbl{font-weight:600;color:#fff;font-size:15px}
+.lf__form input[type=email]{width:100%;font:inherit;font-size:17px;padding:15px 20px;border-radius:14px;border:2px solid transparent;background:#fff;color:#0A0A0A}
+.lf__form input[type=email]:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.lf__form .btn{width:100%;background:#fff;color:#0A0A0A;border-color:#fff;font-size:18px;padding:18px 24px;white-space:normal}.lf__form .btn:hover{background:#E4E4E7;border-color:#E4E4E7;color:#0A0A0A}.lf__form .btn[disabled]{opacity:.65;cursor:default}
+.lf__ok{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.5;cursor:pointer}.lf__ok input{flex:none;width:20px;height:20px;margin:1px 0 0;accent-color:#fff}
+.lf__klein{font-size:13px;line-height:1.5;color:rgba(255,255,255,.74)}.lf__klein a{color:#fff;text-decoration:underline}
+@media(max-width:900px){.lf{grid-template-columns:minmax(0,1fr);gap:28px;padding:28px 22px 32px}}
+@media(prefers-reduced-motion:reduce){.lf__bild img{transition:none}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"MakeMyKI","url":"https://makemyki.de/","description":"KI-Beratung und Prozessautomatisierung für kleine und mittelständische Unternehmen.","telephone":"+49 176 72971823","address":{"@type":"PostalAddress","streetAddress":"In der Lauwiese 4a","postalCode":"54497","addressLocality":"Morbach","addressCountry":"DE"},"areaServed":["DE","AT","CH"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Start","item":"https://makemyki.de/"},{"@type":"ListItem","position":2,"name":"Leistungen","item":"https://makemyki.de/leistungen/"},{"@type":"ListItem","position":3,"name":"Individuelle Softwaretools","item":"https://makemyki.de/leistungen/softwaretools/"}]}</script>
@@ -1412,7 +1428,20 @@ html.menu-offen .mobile-cta,html.menu-offen .kontakt{display:none}
       </div>
     </section>
 
-    <section class="sol-section" aria-labelledby="faq-title">
+    <section class="sol-section" aria-labelledby="leitfaden-titel"><div class="wrap">
+<div class="lf reveal" id="leitfaden">
+<label class="lf__bild" for="lf-mail"><img src="/bild/?n=leitfaden-ki-vorschau" alt="Vier Seiten aus dem Leitfaden Sichere Softwareentwicklung mit KI" width="1300" height="865" loading="lazy"></label>
+<div class="lf__text"><span class="lf__marke">Leitfaden als PDF</span><h2 id="leitfaden-titel">Schnell entwickeln mit KI. Ohne die Kontrolle abzugeben.</h2>
+<ul><li>Sechs typische Fehler aus der Praxis</li><li>Welche Daten eine KI sehen darf und welche nicht</li><li>Checkliste, bevor eine Anwendung live geht</li></ul>
+<form class="lf__form" id="lfForm" method="post" action="/api/leitfaden.php">
+<div style="position:absolute;left:-9999px" aria-hidden="true"><label for="lf-hp">Website</label><input id="lf-hp" name="website_url" tabindex="-1" autocomplete="off"></div>
+<label class="lf__lbl" for="lf-mail">Deine E-Mail-Adresse</label>
+<input type="email" id="lf-mail" name="email" autocomplete="email" inputmode="email" maxlength="160" placeholder="name@firma.de" required>
+<label class="lf__ok"><input type="checkbox" name="kontakt" value="ja"><span>MakeMyKI darf mich zu diesem Thema per E-Mail kontaktieren (freiwillig, jederzeit widerrufbar).</span></label>
+<button type="submit" class="btn">Leitfaden kostenlos öffnen</button>
+<p class="lf__klein">4 Seiten, öffnet sich sofort. Den Link schicken wir dir zusätzlich per <span class="nw">E-Mail.</span> <a href="/datenschutz/#leitfaden-anforderung">Datenschutz</a></p>
+</form></div></div>
+</div></section><section class="sol-section" aria-labelledby="faq-title">
       <div class="wrap sol-faq-grid">
         <div class="sol-head reveal"><h2 id="faq-title">Häufige Fragen</h2></div>
         <div class="faq-list reveal"><details><summary>Was kostet ein eigenes Werkzeug?</summary><p>Das hängt vom Umfang ab. Oft beginnen wir mit einem kleinen Prototyp, damit du früh siehst, ob sich der Weg lohnt. Danach erhältst du ein Angebot mit klaren Positionen.</p></details><details><summary>Was passiert, wenn sich unser Ablauf ändert?</summary><p>Dann wird das Werkzeug angepasst. Weil es für dich gebaut ist, musst du dich nicht nach den Grenzen einer Standardsoftware richten.</p></details><details><summary>Brauchen wir eigene Server?</summary><p>Nicht unbedingt. Je nach Anforderung läuft das Werkzeug bei einem Hosting-Anbieter, bevorzugt in der EU, oder in deiner eigenen Umgebung.</p></details></div>
@@ -1552,5 +1581,6 @@ html.menu-offen .mobile-cta,html.menu-offen .kontakt{display:none}
     var n=/calendly\.com/.test(h)?"erstgespraech_klick":/^tel:/.test(h)?"anruf_klick":/^mailto:/.test(h)?"mail_klick":/wa\.me/.test(h)?"whatsapp_klick":"";if(n)senden({t:"ev",e:n});},true);
 })();
 </script>
+<script>(function(){var f=document.getElementById('lfForm');if(!f)return;var b=f.querySelector('button'),t=b.textContent;f.addEventListener('submit',function(){b.disabled=true;b.textContent='Leitfaden wird geöffnet';});window.addEventListener('pageshow',function(){b.disabled=false;b.textContent=t;});})();</script>
 </body>
 </html>

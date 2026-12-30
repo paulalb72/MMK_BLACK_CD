@@ -46,6 +46,10 @@ RedirectMatch 301 ^/ablauf/?$ /#vorgehen
 <IfModule mod_headers.c>
 Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
 Header always set Content-Security-Policy "upgrade-insecure-requests"
+# Leitfaden nur über das Formular, nicht über Google
+<FilesMatch "\.pdf$">
+Header set X-Robots-Tag "noindex"
+</FilesMatch>
 <FilesMatch "\.(woff2|css)$">
 Header set Cache-Control "public, max-age=31536000"
 </FilesMatch>
